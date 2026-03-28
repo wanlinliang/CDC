@@ -16,6 +16,10 @@ def _non_module_deps_impl(ctx):
         name = "babylon",
         remote = "https://github.com/baidu/babylon.git",
         commit = "67cd1491ae46527f9c29565e937f23cf238c3747",
+        patch_cmds = [
+            "sed -i 's|@boost//:preprocessor|@boost.preprocessor//:boost.preprocessor|g' BUILD.bazel",
+            "sed -i 's|@boost//:spirit|@boost.spirit//:boost.spirit|g' BUILD.bazel",
+        ],
     )
 
     http_archive(

@@ -7,7 +7,7 @@ cc_library(
     deps = [
         "//proto:cdc_cc_proto",
         "@com_github_gflags_gflags//:gflags",
-        "@com_github_google_glog//:glog",
+        
     ],
     visibility = ["//visibility:public"],
 )
@@ -18,7 +18,7 @@ cc_library(
     hdrs = ["delay_simulator.h"],
     deps = [
         "@com_github_gflags_gflags//:gflags",
-        "@com_github_google_glog//:glog",
+        
     ],
     visibility = ["//visibility:public"],
 )
@@ -28,10 +28,10 @@ cc_binary(
     srcs = ["main.cc"],
     deps = [
         "//proto:cdc_cc_proto",
-        "@com_github_apache_brpc//:brpc",
+        "@brpc//:brpc",
         ":matrix_math",
         ":delay_simulator",
         "@com_github_gflags_gflags//:gflags",
-        "@com_github_google_glog//:glog",
+        
     ],
 )
