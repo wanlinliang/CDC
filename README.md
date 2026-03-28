@@ -33,4 +33,51 @@ To accurately model "straggling" in computing environments (often caused by reso
 * Incorporates the **baidu/babylon** graph processing framework to execute the Master Node's workflow as a DAG.
 
 
+Phase 4 is the Benchmarking and Simulation phase!
+
+Now that your C++ backend (the Master DAG, encoding/decoding, and Worker nodes) is mathematically sound and rock-solid, Phase 4 focuses on proving the value of your Coded Distributed Computing (CDC) system through data.
+
+According to your architecture in the README.md, Phase 4 involves building a Python Benchmarking Tool that will do the following:
+
+1. Automated Simulation Runner
+Generate large matrices programmatically.
+Fire repeated requests to the Master Node under various 
+(
+n
+,
+k
+)
+(n,k) coding parameters (e.g., comparing an uncoded 
+(
+5
+,
+5
+)
+(5,5) scheme against a coded 
+(
+5
+,
+3
+)
+(5,3) scheme).
+Dynamically change the delay_distribution (None, Exponential, Pareto) and delay_seed to inject realistic system "stragglers".
+2. Metric Collection
+Measure the Master Node's overall request latency (End-to-End time).
+Record the computational times versus the mathematical delay penalties.
+3. Data Analysis & Visualization
+Aggregate the latency data.
+Generate charts showing the empirical Probability Density Function (PDF) or Cumulative Distribution Function (CDF) of latency.
+Prove visually and statistically that your mathematical MDS coding mitigates the "tail latency" of straggling nodes (showing that 
+k
+<
+n
+k<n finishes much faster on average than waiting for all 
+n
+n nodes in a heavy-tail Pareto distribution).
+How we will build it:
+Since brpc inherently supports RESTful HTTP/JSON mapping or standard gRPC over the same port, we don't even need to write complex C++ drivers. We can use Python's requests library or grpcio to rapidly fire off tasks, collect the responses, and use matplotlib/pandas to plot the results in a local Jupyter environment or script.
+
+Are you ready to move on to Phase 4? If so, I can generate the Python benchmarking script and set up the simulation loop!
+
+
 
