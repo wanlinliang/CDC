@@ -1,28 +1,14 @@
 #include <iostream>
 #include <brpc/server.h>
 #include "proto/cdc.pb.h"
-
-namespace cdc {
-class MasterNodeServiceImpl : public MasterNodeService {
-public:
-    void ProcessTask(::google::protobuf::RpcController* controller,
-                     const ::cdc::MasterComputeRequest* request,
-                     ::cdc::MasterComputeResponse* response,
-                     ::google::protobuf::Closure* done) override {
-        brpc::ClosureGuard done_guard(done);
-        
-        std::cout << "MasterNode received task with coding params n=" 
-                  << request->n() << ", k=" << request->k() << std::endl;
-        
-        // Phase 1 Mock up
-        response->set_success(true);
-    }
-};
-}  // namespace cdc
+#include "src/master/master_service.h"
 
 int main(int argc, char* argv[]) {
     brpc::Server server;
     cdc::MasterNodeServiceImpl master_service_impl;
+    
+    // We can pre-fill some dummy endpoints for a real run if we aren't using a naming service
+    // master_service_impl.SetWorkerEndpoints({"0.0.0.0:8001", "0.0.0.0:8001", "0.0.0.0:8001"});
     
     if (server.AddService(&master_service_impl, brpc::SERVER_DOESNT_OWN_SERVICE) != 0) {
         std::cerr << "Fail to add Master service" << std::endl;
