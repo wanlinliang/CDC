@@ -12,6 +12,7 @@ bazel_dep(name = "zlib", version = "1.3.1.bcr.5", repo_name = "com_github_madler
 bazel_dep(name = "glog", version = "0.7.1", repo_name = "com_github_google_glog")
 bazel_dep(name = "openssl", version = "3.3.1.bcr.1")
 bazel_dep(name = "bazel_skylib", version = "1.7.1")
+bazel_dep(name = "googletest", version = "1.14.0.bcr.1")
 
 # We import brpc, babylon and other missing transitive dependencies using an extension
 non_module_deps = use_extension("//:ext.bzl", "non_module_deps")
