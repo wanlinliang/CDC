@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+option cc_generic_services = true;
+package cdc;
+
+// Data structure for an individual matrix.
+message Matrix {
+  int32 rows = 1;
+  int32 cols = 2;
+  repeated float data = 3; // Row-major representation
+}
+
+// ==============================================
+// Master Node Interfaces
+// ==============================================
+
+// Request sent by the user/benchmark to the Master node.
+message MasterComputeRequest {
+  Matrix matrix_a = 1;
+  Matrix matrix_b = 2;
+  
+  // The coding parameters for the distributed computing scheme.
+  int32 n = 3; // Total number of coded subtasks generated
+  int32 k = 4; // Recovery threshold
+}
+
+// Response returned by the Master node after decoding the final result.
+message MasterComputeResponse {
+  Matrix result_matrix = 1;
+  bool success = 2;
+  string error_message = 3;
+}
+
+// Master Node RPC Service
+service MasterNodeService {
+  // Initiates a distributed matrix multiplication.
+  rpc ProcessTask(MasterComputeRequest) returns (MasterComputeResponse);
+}
+
+// ==============================================
+// Computing Node Interfaces
+// ==============================================
+
+// Request sent by the Master Node to a single Computing Node.
+message WorkerComputeRequest {
+  // A subtask's encoded component representing part of the product.
+  Matrix encoded_a = 1;
+  Matrix encoded_b = 2;
+
+  // Additional parameters like seed or distribution configuration 
+  // to dynamically inject the straggling model latency.
+  int32 delay_seed = 3;
+  string delay_distribution = 4; // e.g. "exponential", "pareto", "none"
+  float delay_param = 5;         // Param to initialize the distribution
+}
+
+// Response returned by a Computing Node.
+message WorkerComputeResponse {
+  Matrix result_matrix = 1;
+  // Included to track internal computation vs delay latency if needed.
+  double elapsed_time_ms = 2; 
+  bool success = 3;
+  string error_message = 4;
+}
+
+// Computing Node RPC Service
+service WorkerNodeService {
+  // Perform local subtask multiplication with artificial modeled delay.
+  rpc ComputeSubtask(WorkerComputeRequest) returns (WorkerComputeResponse);
+}
